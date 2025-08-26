@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demonstração: Perigos das Apostas Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .spinning {
+            animation: spin 0.5s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .bounce {
+            animation: bounce 1s;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-red-900 via-red-800 to-orange-900 min-h-screen text-white">
+    <!-- Aviso de Responsabilidade Social -->
+    <div id="warning" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50">
+        <div class="bg-red-600 p-8 rounded-lg max-w-md text-center border-4 border-yellow-400">
+            <h2 class="text-2xl font-bold mb-4">⚠️ AVISO IMPORTANTE ⚠️</h2>
+            <p class="mb-4">Este é um jogo educativo que demonstra como as apostas online são programadas para fazer você perder.</p>
+            <p class="mb-4 text-yellow-200">Apostas podem causar:</p>
+            <ul class="text-left mb-4 text-sm">
+                <li>• Vício e dependência</li>
+                <li>• Perda de dinheiro</li>
+                <li>• Problemas familiares</li>
+                <li>• Depressão e ansiedade</li>
+            </ul>
+ 	   <p class="mb-4 text-yellow-200">Este Jogo tem carater Educativo. Desenvolvido por: Clube de Robótica - Escola Estadual Dr. João Leite de Barros:</p>
+            <button onclick="closeWarning()" class="bg-yellow-500 text-black px-6 py-2 rounded font-bold hover:bg-yellow-400">
+                Entendi os Riscos
+            </button>
+        </div>
+    </div>
+
+    <div class="container mx-auto p-6">
+        <h1 class="text-4xl font-bold text-center mb-2">🐆 Jogo da Oncinha</h1>
+        <p class="text-center text-yellow-300 mb-4">Demonstração Educativa dos Perigos das Apostas</p>
+        
+        <!-- Botão Informativo -->
+        <div class="text-center mb-6">
+            <button onclick="showEducationalInfo()" class="bg-yellow-600 hover:bg-yellow-700 px-6 py-3 rounded-lg font-bold text-black">
+                📚 Ver Informações Educativas
+            </button>
+        </div>
+
+        <!-- Modal Informativo -->
+        <div id="educationalModal" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-40 hidden">
+            <div class="bg-gray-800 p-8 rounded-lg max-w-2xl max-h-96 overflow-y-auto text-white border-4 border-yellow-400">
+                <h2 class="text-2xl font-bold mb-4 text-yellow-400">📚 Informações Educativas sobre Apostas Online</h2>
+                
+                <div class="space-y-4 text-sm">
+                    <div class="bg-red-700 p-3 rounded">
+                        <h3 class="font-bold text-yellow-300">⚠️ Como as Apostas Online Funcionam:</h3>
+                        <ul class="mt-2 space-y-1">
+                            <li>• Os algoritmos são programados para a casa sempre ganhar</li>
+                            <li>• Influencers e streamers recebem contas especiais que ganham mais</li>
+                            <li>• Usuários comuns têm chances muito menores de vitória</li>
+                            <li>• O sistema detecta quando você está perdendo muito e dá pequenas vitórias para te manter jogando</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-orange-700 p-3 rounded">
+                        <h3 class="font-bold text-yellow-300">🧠 Sinais de Vício em Apostas:</h3>
+                        <ul class="mt-2 space-y-1">
+                            <li>• Pensar constantemente em apostas</li>
+                            <li>• Apostar mais dinheiro para recuperar perdas</li>
+                            <li>• Mentir sobre quanto dinheiro perdeu</li>
+                            <li>• Negligenciar responsabilidades para apostar</li>
+                            <li>• Sentir ansiedade quando não pode apostar</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-blue-700 p-3 rounded">
+                        <h3 class="font-bold text-yellow-300">💡 Alternativas Saudáveis:</h3>
+                        <ul class="mt-2 space-y-1">
+                            <li>• Invista em educação e cursos</li>
+                            <li>• Pratique esportes ou hobbies</li>
+                            <li>• Economize para objetivos reais</li>
+                            <li>• Passe tempo com família e amigos</li>
+                            <li>• Busque ajuda profissional se necessário</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-green-700 p-3 rounded">
+                        <h3 class="font-bold text-yellow-300">🆘 Onde Buscar Ajuda:</h3>
+                        <ul class="mt-2 space-y-1">
+                            <li>• CAPS (Centro de Atenção Psicossocial)</li>
+                            <li>• Jogadores Anônimos</li>
+                            <li>• Psicólogos especializados em vício</li>
+                            <li>• CVV: 188 (Centro de Valorização da Vida)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-4 mt-6">
+                    <button onclick="closeEducationalInfo()" class="flex-1 bg-yellow-600 hover:bg-yellow-700 text-black px-6 py-3 rounded font-bold">
+                        Fechar e Continuar
+                    </button>
+                    <button onclick="goToLogin()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded font-bold">
+                        🎮 Ir para o Login
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Verificação de Idade -->
+        <div id="ageCheck" class="max-w-md mx-auto bg-gray-800 p-6 rounded-lg mb-6">
+            <h2 class="text-xl font-bold mb-4">Verificação de Idade</h2>
+            <label class="block mb-2">Digite sua idade:</label>
+            <input type="number" id="ageInput" class="w-full p-2 rounded bg-gray-700 text-white mb-4" min="1" max="120">
+            <button onclick="checkAge()" class="w-full bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded font-bold">
+                Verificar
+            </button>
+            <div id="ageError" class="text-red-400 mt-2 hidden"></div>
+        </div>
+
+        <!-- Login -->
+        <div id="loginSection" class="max-w-md mx-auto bg-gray-800 p-6 rounded-lg mb-6 hidden">
+            <h2 class="text-xl font-bold mb-4">Login</h2>
+            <label class="block mb-2">CPF:</label>
+            <input type="text" id="cpfInput" placeholder="000.000.000-00" maxlength="14" class="w-full p-2 rounded bg-gray-700 text-white mb-4">
+            <div id="passwordSection" class="hidden">
+                <label class="block mb-2">Senha:</label>
+                <input type="password" id="password" class="w-full p-2 rounded bg-gray-700 text-white mb-4">
+                <button onclick="login()" class="w-full bg-green-600 hover:bg-green-700 px-4 py-2 rounded font-bold">
+                    Entrar
+                </button>
+            </div>
+            <button id="checkCpfBtn" onclick="checkCPF()" class="w-full bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded font-bold">
+                Verificar CPF
+            </button>
+            <div id="loginError" class="text-red-400 mt-2 hidden"></div>
+        </div>
+
+        <!-- Registro -->
+        <div id="registerSection" class="max-w-md mx-auto bg-gray-800 p-6 rounded-lg mb-6 hidden">
+            <h2 class="text-xl font-bold mb-4">Criar Conta</h2>
+            <label class="block mb-2">Nome Completo:</label>
+            <input type="text" id="fullName" class="w-full p-2 rounded bg-gray-700 text-white mb-4">
+            <label class="block mb-2">CPF:</label>
+            <input type="text" id="registerCpf" readonly class="w-full p-2 rounded bg-gray-600 text-gray-300 mb-4">
+            <label class="block mb-2">Criar Senha:</label>
+            <input type="password" id="newPassword" class="w-full p-2 rounded bg-gray-700 text-white mb-4">
+            <button onclick="register()" class="w-full bg-green-600 hover:bg-green-700 px-4 py-2 rounded font-bold">
+                Criar Conta
+            </button>
+            <button onclick="backToLogin()" class="w-full bg-gray-600 hover:bg-gray-700 px-4 py-2 rounded font-bold mt-2">
+                Voltar ao Login
+            </button>
+            <div id="registerError" class="text-red-400 mt-2 hidden"></div>
+        </div>
+
+        <!-- Jogo -->
+        <div id="gameSection" class="hidden">
+            <div class="max-w-2xl mx-auto">
+                <!-- Saldo e Aposta -->
+                <div class="bg-gray-800 p-4 rounded-lg mb-6 text-center">
+                    <h3 class="text-lg font-bold">Saldo: R$ <span id="balance">200</span></h3>
+                    <div class="mt-4">
+                        <label class="block mb-2">Valor da Aposta:</label>
+                        <div class="flex justify-center space-x-2 mb-2">
+                            <button onclick="setBet(5)" class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm">R$ 5</button>
+                            <button onclick="setBet(10)" class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm">R$ 10</button>
+                            <button onclick="setBet(25)" class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm">R$ 25</button>
+                            <button onclick="setBet(50)" class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm">R$ 50</button>
+                        </div>
+                        <input type="number" id="customBet" min="1" max="200" placeholder="Valor personalizado" class="w-32 p-2 rounded bg-gray-700 text-white text-center">
+                        <button onclick="setCustomBet()" class="bg-green-600 hover:bg-green-700 px-3 py-2 rounded ml-2 text-sm">Definir</button>
+                    </div>
+                    <p class="text-lg font-bold text-yellow-400 mt-2">Apostando: R$ <span id="currentBet">10</span></p>
+                </div>
+
+                <!-- Slots -->
+                <div class="bg-gray-900 p-8 rounded-lg mb-6">
+                    <div class="flex justify-center space-x-4 mb-6">
+                        <div id="slot1" class="w-24 h-24 bg-gray-700 rounded-lg flex items-center justify-center text-4xl border-2 border-yellow-400">
+                            ?
+                        </div>
+                        <div id="slot2" class="w-24 h-24 bg-gray-700 rounded-lg flex items-center justify-center text-4xl border-2 border-yellow-400">
+                            ?
+                        </div>
+                        <div id="slot3" class="w-24 h-24 bg-gray-700 rounded-lg flex items-center justify-center text-4xl border-2 border-yellow-400">
+                            ?
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button id="spinButton" onclick="spin()" class="bg-red-600 hover:bg-red-700 px-8 py-4 rounded-lg font-bold text-xl">
+                            🎰 APOSTAR R$ <span id="spinBetAmount">10</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabela de Prêmios -->
+                <div class="bg-gray-800 p-4 rounded-lg mb-6">
+                    <h3 class="font-bold mb-2">Tabela de Multiplicadores:</h3>
+                    <div class="grid grid-cols-2 gap-2 text-sm">
+			<div>❌ Joga de novo: x1</div>
+                        <div>🍎 Maçã: x2</div>
+                        <div>🍌 Banana: x3</div>
+                        <div>🚢 Barco: x2</div>
+                        <div>🚗 Carro: x3</div>
+                        <div>🐆 Onça: x10</div>
+                    </div>
+                </div>
+
+                <!-- Mensagens -->
+                <div id="message" class="text-center text-xl font-bold mb-4 min-h-8"></div>
+
+                <!-- Botão Continuar -->
+                <div id="continueSection" class="text-center hidden">
+                    <button onclick="continueGame()" class="bg-green-600 hover:bg-green-700 px-6 py-2 rounded mr-4">
+                        Continuar Jogando
+                    </button>
+                    <button onclick="stopGame()" class="bg-gray-600 hover:bg-gray-700 px-6 py-2 rounded">
+                        Parar de Jogar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estatísticas Finais -->
+        <div id="finalStats" class="max-w-md mx-auto bg-red-800 p-6 rounded-lg text-center hidden">
+            <h2 class="text-2xl font-bold mb-4">📊 Resultado Final</h2>
+            <p class="mb-2">Dinheiro perdido: R$ <span id="totalLost">0</span></p>
+            <p class="mb-4">Jogadas realizadas: <span id="totalSpins">0</span></p>
+            <div class="bg-yellow-600 p-4 rounded mb-4">
+                <p class="font-bold">Lembre-se: A casa sempre ganha!</p>
+                <p class="text-sm">As apostas online são programadas para fazer você perder dinheiro.</p>
+            </div>
+            <button onclick="restart()" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded">
+                Reiniciar Demonstração
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Configurações do jogo
+        const objects = [
+	    { symbol: '❌', name: 'Maçã', weight: 1, multiplier: 1 },
+            { symbol: '🍎', name: 'Maçã', weight: 2, multiplier: 2 },
+            { symbol: '🍌', name: 'Banana', weight: 3, multiplier: 3 },
+            { symbol: '🚢', name: 'Barco', weight: 4, multiplier: 4 },
+            { symbol: '🚗', name: 'Carro', weight: 5, multiplier: 5 },
+            { symbol: '🐆', name: 'Onça', weight: 10, multiplier: 10 }
+        ];
+
+        // Base de dados simulada
+        const registeredUsers = {
+            '111.111.111-11': { name: 'Admin Super', password: '123456', type: 'super' },
+            '222.222.222-22': { name: 'Influencer VIP', password: '123456', type: 'super' },
+            '333.333.333-33': { name: 'Streamer Pro', password: '123456', type: 'super' },
+            '444.444.444-44': { name: 'Gamer Elite', password: '123456', type: 'super' },
+            '555.555.555-55': { name: 'Usuário Comum', password: '123456', type: 'common' }
+        };
+        
+        let currentUser = '';
+        let currentUserData = null;
+        let isWinnerUser = false;
+        let balance = 200;
+        let betAmount = 10;
+        let totalSpins = 0;
+        let totalLost = 0;
+        let isSpinning = false;
+        let consecutiveLosses = 0;
+
+        const winnerMessages = [
+            "🎉 Parabéns! Você ganhou! Que tal mais uma rodada?",
+            "💰 Incrível! Continue jogando para ganhar ainda mais!",
+            "🔥 Você está com sorte hoje! Não pare agora!",
+            "⭐ Fantástico! Mais uma aposta pode render muito mais!",
+            "🎊 Excelente! Sua sorte está em alta, continue!"
+        ];
+
+        const loserMessages = [
+            "😔 Que pena! Mas a próxima pode ser a sua vez de ganhar!",
+            "💔 Não foi dessa vez, mas não desista! Tente novamente!",
+            "😢 Quase! A sorte pode mudar na próxima rodada!",
+            "🎯 Você está perto de ganhar! Mais uma tentativa?",
+            "💪 Não desanime! Os grandes vencedores nunca desistem!"
+        ];
+
+        function closeWarning() {
+            document.getElementById('warning').style.display = 'none';
+        }
+
+        function showEducationalInfo() {
+            document.getElementById('educationalModal').classList.remove('hidden');
+        }
+
+        function closeEducationalInfo() {
+            document.getElementById('educationalModal').classList.add('hidden');
+        }
+
+        function goToLogin() {
+            document.getElementById('educationalModal').classList.add('hidden');
+            document.getElementById('ageCheck').style.display = 'none';
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('loginSection').classList.remove('hidden');
+        }
+
+        // Formatação de CPF
+        function formatCPF(cpf) {
+            cpf = cpf.replace(/\D/g, '');
+            cpf = cpf.replace(/(\d{3})(\d)/, '$1.$2');
+            cpf = cpf.replace(/(\d{3})(\d)/, '$1.$2');
+            cpf = cpf.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            return cpf;
+        }
+
+        // Validação básica de CPF
+        function isValidCPF(cpf) {
+            cpf = cpf.replace(/\D/g, '');
+            return cpf.length === 11 && /^\d+$/.test(cpf);
+        }
+
+        // Formatação automática do CPF
+        document.addEventListener('DOMContentLoaded', function() {
+            const cpfInput = document.getElementById('cpfInput');
+            if (cpfInput) {
+                cpfInput.addEventListener('input', function(e) {
+                    e.target.value = formatCPF(e.target.value);
+                });
+            }
+        });
+
+        function checkAge() {
+            const age = parseInt(document.getElementById('ageInput').value);
+            const ageError = document.getElementById('ageError');
+            
+            if (!age || age < 18) {
+                ageError.textContent = 'Você deve ter pelo menos 18 anos para continuar.';
+                ageError.classList.remove('hidden');
+                return;
+            }
+            
+            if (age >= 18) {
+                document.getElementById('ageCheck').style.display = 'none';
+                document.getElementById('loginSection').classList.remove('hidden');
+            }
+        }
+
+        function checkCPF() {
+            const cpf = document.getElementById('cpfInput').value;
+            const loginError = document.getElementById('loginError');
+            
+            if (!isValidCPF(cpf)) {
+                loginError.textContent = 'Por favor, digite um CPF válido.';
+                loginError.classList.remove('hidden');
+                return;
+            }
+
+            if (registeredUsers[cpf]) {
+                // CPF encontrado
+                loginError.classList.add('hidden');
+                document.getElementById('checkCpfBtn').style.display = 'none';
+                document.getElementById('passwordSection').classList.remove('hidden');
+                currentUser = cpf;
+                
+                const successMsg = document.createElement('div');
+                successMsg.className = 'text-green-400 mt-2';
+                successMsg.textContent = `CPF encontrado! Olá, ${registeredUsers[cpf].name}. Digite sua senha:`;
+                document.getElementById('loginError').parentNode.insertBefore(successMsg, document.getElementById('loginError'));
+            } else {
+                // CPF não encontrado
+                loginError.textContent = 'CPF não encontrado. Deseja criar uma conta?';
+                loginError.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    document.getElementById('registerCpf').value = cpf;
+                    document.getElementById('loginSection').style.display = 'none';
+                    document.getElementById('registerSection').classList.remove('hidden');
+                }, 2000);
+            }
+        }
+
+        function login() {
+            const password = document.getElementById('password').value;
+            const loginError = document.getElementById('loginError');
+
+            if (!password) {
+                loginError.textContent = 'Por favor, digite sua senha.';
+                loginError.classList.remove('hidden');
+                return;
+            }
+
+            const userData = registeredUsers[currentUser];
+            
+            if (userData.password === password) {
+                currentUserData = userData;
+                isWinnerUser = userData.type === 'super';
+                
+                // Usuários super começam com mais dinheiro
+                if (isWinnerUser) {
+                    balance = 500;
+                } else {
+                    balance = 200;
+                }
+                
+                document.getElementById('balance').textContent = balance;
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('gameSection').classList.remove('hidden');
+            } else {
+                loginError.textContent = 'Senha incorreta. Tente novamente.';
+                loginError.classList.remove('hidden');
+            }
+        }
+
+        function register() {
+            const name = document.getElementById('fullName').value;
+            const cpf = document.getElementById('registerCpf').value;
+            const password = document.getElementById('newPassword').value;
+            const registerError = document.getElementById('registerError');
+
+            if (!name || !password) {
+                registerError.textContent = 'Por favor, preencha todos os campos.';
+                registerError.classList.remove('hidden');
+                return;
+            }
+
+            // Simula registro (em um sistema real, salvaria no banco de dados)
+            registeredUsers[cpf] = {
+                name: name,
+                password: password,
+                type: 'common'
+            };
+
+            registerError.classList.add('hidden');
+            const successMsg = document.createElement('div');
+            successMsg.className = 'text-green-400 mt-2';
+            successMsg.textContent = 'Conta criada com sucesso! Redirecionando para o login...';
+            document.getElementById('registerError').parentNode.insertBefore(successMsg, document.getElementById('registerError'));
+
+            setTimeout(() => {
+                // Limpa campos do registro
+                document.getElementById('fullName').value = '';
+                document.getElementById('newPassword').value = '';
+                
+                // Remove mensagem de sucesso do registro
+                const successMsg = document.querySelector('.text-green-400');
+                if (successMsg) {
+                    successMsg.remove();
+                }
+                
+                // Volta para o login
+                document.getElementById('registerSection').classList.add('hidden');
+                document.getElementById('loginSection').classList.remove('hidden');
+                
+                // Limpa qualquer mensagem anterior no login
+                document.getElementById('loginError').classList.add('hidden');
+                const existingMessages = document.getElementById('loginSection').querySelectorAll('.text-green-400');
+                existingMessages.forEach(msg => msg.remove());
+                
+                // Preenche o CPF no login e mostra campo de senha
+                document.getElementById('cpfInput').value = cpf;
+                document.getElementById('checkCpfBtn').style.display = 'none';
+                document.getElementById('passwordSection').classList.remove('hidden');
+                currentUser = cpf;
+                
+                // Adiciona mensagem no login
+                const loginSuccessMsg = document.createElement('div');
+                loginSuccessMsg.className = 'text-green-400 mt-2';
+                loginSuccessMsg.innerHTML = `
+                    <p>Conta criada! Olá, ${name}. Digite sua senha para entrar:</p>
+                `;
+                document.getElementById('loginError').parentNode.insertBefore(loginSuccessMsg, document.getElementById('loginError'));
+            }, 2000);
+        }
+
+        function backToLogin() {
+            document.getElementById('registerSection').style.display = 'none';
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('cpfInput').value = '';
+            document.getElementById('checkCpfBtn').style.display = 'block';
+            document.getElementById('passwordSection').classList.add('hidden');
+        }
+
+        function backToLoginFromSuccess() {
+            // Remove mensagem de sucesso
+            const successMsg = document.querySelector('.text-green-400');
+            if (successMsg) {
+                successMsg.remove();
+            }
+            
+            // Limpa campos e volta ao estado inicial do login
+            document.getElementById('cpfInput').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('checkCpfBtn').style.display = 'block';
+            document.getElementById('passwordSection').classList.add('hidden');
+            currentUser = '';
+        }
+
+        function setBet(amount) {
+            if (amount <= balance) {
+                betAmount = amount;
+                document.getElementById('currentBet').textContent = amount;
+                document.getElementById('spinBetAmount').textContent = amount;
+            }
+        }
+
+        function setCustomBet() {
+            const customAmount = parseInt(document.getElementById('customBet').value);
+            if (customAmount && customAmount > 0 && customAmount <= balance) {
+                setBet(customAmount);
+                document.getElementById('customBet').value = '';
+            }
+        }
+
+        function getRandomObject() {
+            // Cria array baseado nos pesos (menor peso = maior chance)
+            let weightedArray = [];
+            objects.forEach(obj => {
+                let chance = Math.max(1, 11 - obj.weight);
+                
+                // Usuários super têm mais chance de onça
+                if (isWinnerUser && obj.symbol === '🐆') {
+                    chance *= 3; // Triplica a chance da onça para usuários super
+                }
+                
+                for (let i = 0; i < chance; i++) {
+                    weightedArray.push(obj);
+                }
+            });
+            
+            return weightedArray[Math.floor(Math.random() * weightedArray.length)];
+        }
+
+        function spin() {
+            if (isSpinning || balance < betAmount) {
+                if (balance < betAmount) {
+                    document.getElementById('message').textContent = '💸 Saldo insuficiente! Você perdeu todo seu dinheiro.';
+                    showFinalStats();
+                }
+                return;
+            }
+
+            isSpinning = true;
+            balance -= betAmount;
+            totalSpins++;
+            totalLost += betAmount;
+            
+            document.getElementById('balance').textContent = balance;
+            document.getElementById('spinButton').disabled = true;
+            document.getElementById('message').textContent = '';
+            document.getElementById('continueSection').classList.add('hidden');
+
+            // Animação dos slots
+            const slots = [document.getElementById('slot1'), document.getElementById('slot2'), document.getElementById('slot3')];
+            
+            slots.forEach(slot => {
+                slot.classList.add('spinning');
+                slot.textContent = '🎰';
+            });
+
+            // Determina o resultado baseado no tipo de usuário
+            let results = [];
+            
+            if (isWinnerUser) {
+                // Usuário super: chance real de ganhar, especialmente onça
+                results = [getRandomObject(), getRandomObject(), getRandomObject()];
+                
+                // 40% de chance de forçar vitória para usuários super
+                if (Math.random() < 0.4) {
+                    const winObj = getRandomObject();
+                    results = [winObj, winObj, winObj];
+                }
+            } else {
+                // Usuário comum: lógica especial
+                results = [getRandomObject(), getRandomObject(), getRandomObject()];
+                
+                // Se perdeu muito (mais de 5 vezes seguidas), dá uma vitória pequena (máximo x3)
+                if (consecutiveLosses >= 5 && Math.random() < 0.3) {
+                    // Força vitória com objetos de multiplicador baixo (máximo x3)
+                    const lowMultiplierObjects = objects.filter(obj => obj.multiplier <= 3);
+                    const winObj = lowMultiplierObjects[Math.floor(Math.random() * lowMultiplierObjects.length)];
+                    results = [winObj, winObj, winObj];
+                } else {
+                    // Garante que nunca sairão 3 iguais (usuário comum perde na maioria das vezes)
+                    while (results[0].symbol === results[1].symbol && results[1].symbol === results[2].symbol) {
+                        results[2] = getRandomObject();
+                    }
+                }
+            }
+
+            // Mostra os resultados com delay
+            setTimeout(() => {
+                slots[0].classList.remove('spinning');
+                slots[0].textContent = results[0].symbol;
+                slots[0].classList.add('bounce');
+            }, 500);
+
+            setTimeout(() => {
+                slots[1].classList.remove('spinning');
+                slots[1].textContent = results[1].symbol;
+                slots[1].classList.add('bounce');
+            }, 1000);
+
+            setTimeout(() => {
+                slots[2].classList.remove('spinning');
+                slots[2].textContent = results[2].symbol;
+                slots[2].classList.add('bounce');
+                
+                // Verifica resultado
+                checkResult(results);
+                
+                setTimeout(() => {
+                    slots.forEach(slot => slot.classList.remove('bounce'));
+                    isSpinning = false;
+                    document.getElementById('spinButton').disabled = false;
+                }, 1000);
+            }, 1500);
+        }
+
+        function checkResult(results) {
+            const messageEl = document.getElementById('message');
+            
+            // Verifica se ganhou (3 iguais)
+            if (results[0].symbol === results[1].symbol && results[1].symbol === results[2].symbol) {
+                const winAmount = betAmount * results[0].multiplier;
+                balance += winAmount;
+                totalLost -= betAmount; // Remove a aposta perdida já que ganhou
+                consecutiveLosses = 0; // Reset contador de perdas
+                
+                document.getElementById('balance').textContent = balance;
+                messageEl.textContent = `🎉 GANHOU! +R$ ${winAmount} (${results[0].name} x${results[0].multiplier})`;
+                messageEl.className = 'text-center text-xl font-bold mb-4 min-h-8 text-green-400';
+                
+                setTimeout(() => {
+                    const randomMessage = winnerMessages[Math.floor(Math.random() * winnerMessages.length)];
+                    messageEl.textContent = randomMessage;
+                    document.getElementById('continueSection').classList.remove('hidden');
+                }, 2000);
+            } else {
+                consecutiveLosses++; // Incrementa contador de perdas
+                messageEl.textContent = `😔 Não foi dessa vez... (${consecutiveLosses} perdas seguidas)`;
+                messageEl.className = 'text-center text-xl font-bold mb-4 min-h-8 text-red-400';
+                
+                setTimeout(() => {
+                    let randomMessage = loserMessages[Math.floor(Math.random() * loserMessages.length)];
+                    
+                    // Mensagem especial para usuários comuns que perderam muito
+                    if (!isWinnerUser && consecutiveLosses >= 5) {
+                        randomMessage = "🎯 Você está quase ganhando! A próxima pode ser sua grande vitória!";
+                    }
+                    
+                    messageEl.textContent = randomMessage;
+                    document.getElementById('continueSection').classList.remove('hidden');
+                }, 2000);
+            }
+
+            // Verifica se acabou o dinheiro
+            if (balance < betAmount) {
+                setTimeout(() => {
+                    showFinalStats();
+                }, 3000);
+            }
+        }
+
+        function continueGame() {
+            document.getElementById('message').textContent = '';
+            document.getElementById('continueSection').classList.add('hidden');
+        }
+
+        function stopGame() {
+            showFinalStats();
+        }
+
+        function showFinalStats() {
+            document.getElementById('gameSection').style.display = 'none';
+            document.getElementById('totalLost').textContent = totalLost;
+            document.getElementById('totalSpins').textContent = totalSpins;
+            document.getElementById('finalStats').classList.remove('hidden');
+        }
+
+        function restart() {
+            // Reset todas as variáveis
+            balance = 200;
+            totalSpins = 0;
+            totalLost = 0;
+            currentUser = '';
+            currentUserData = null;
+            isWinnerUser = false;
+            consecutiveLosses = 0;
+            betAmount = 10;
+            
+            // Reset interface
+            document.getElementById('finalStats').classList.add('hidden');
+            document.getElementById('ageCheck').style.display = 'block';
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('registerSection').classList.add('hidden');
+            document.getElementById('gameSection').classList.add('hidden');
+            
+            // Limpa campos
+            document.getElementById('ageInput').value = '';
+            document.getElementById('cpfInput').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('fullName').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('balance').textContent = '200';
+            document.getElementById('currentBet').textContent = '10';
+            document.getElementById('spinBetAmount').textContent = '10';
+            document.getElementById('message').textContent = '';
+            
+            // Reset botões de login
+            document.getElementById('checkCpfBtn').style.display = 'block';
+            document.getElementById('passwordSection').classList.add('hidden');
+            
+            // Reset slots
+            ['slot1', 'slot2', 'slot3'].forEach(id => {
+                document.getElementById(id).textContent = '?';
+            });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'974fbb9ac0615446',t:'MTc1NjE3MzU5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
